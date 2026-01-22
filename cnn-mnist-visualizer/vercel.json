@@ -1,0 +1,43 @@
+// vercel.json - Deployment configuration for Vercel
+{
+    "env": [
+        {
+            "key": "NEXT_PUBLIC_MODEL_PATH",
+            "value": "/models"
+        },
+        {
+            "key": "NEXT_PUBLIC_MAX_EPOCHS",
+            "value": "45"
+        },
+        {
+            "key": "NEXT_PUBLIC_CACHE_SIZE",
+            "value": "3"
+        },
+        {
+            "key": "NEXT_PUBLIC_ENABLE_PRELOADING",
+            "value": "true"
+        }
+    ],
+    "buildCommand": "npm run build",
+    "outputDirectory": ".next",
+    "installCommand": "npm install",
+    "regions": [
+        "sfo1"
+    ],
+    "functions": {
+        "api/**": {
+            "maxDuration": 30
+        }
+    },
+    "headers": [
+        {
+            "source": "/models/(.*)",
+            "headers": [
+                {
+                    "key": "Cache-Control",
+                    "value": "public, max-age=31536000, immutable"
+                }
+            ]
+        }
+    ]
+}

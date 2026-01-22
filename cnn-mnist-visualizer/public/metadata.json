@@ -1,0 +1,168 @@
+{
+    "version": "1.0",
+    "project": "CNN MNIST Feature Visualizer",
+    "description": "Interactive visualization of CNN trained on MNIST across 45 epochs",
+    "model": {
+        "type": "CNN",
+        "framework": "TensorFlow/Keras",
+        "inputShape": [
+            28,
+            28,
+            1
+        ],
+        "outputShape": [
+            10
+        ],
+        "architecture": [
+            {
+                "name": "input",
+                "type": "Input",
+                "shape": [
+                    28,
+                    28,
+                    1
+                ]
+            },
+            {
+                "name": "conv2d",
+                "type": "Conv2D",
+                "filters": 16,
+                "kernelSize": [
+                    3,
+                    3
+                ],
+                "activation": "relu",
+                "outputShape": [
+                    26,
+                    26,
+                    16
+                ],
+                "parameters": 160
+            },
+            {
+                "name": "max_pooling2d",
+                "type": "MaxPooling2D",
+                "poolSize": [
+                    2,
+                    2
+                ],
+                "outputShape": [
+                    13,
+                    13,
+                    16
+                ],
+                "parameters": 0
+            },
+            {
+                "name": "conv2d_1",
+                "type": "Conv2D",
+                "filters": 32,
+                "kernelSize": [
+                    3,
+                    3
+                ],
+                "activation": "relu",
+                "outputShape": [
+                    11,
+                    11,
+                    32
+                ],
+                "parameters": 4640
+            },
+            {
+                "name": "max_pooling2d_1",
+                "type": "MaxPooling2D",
+                "poolSize": [
+                    2,
+                    2
+                ],
+                "outputShape": [
+                    5,
+                    5,
+                    32
+                ],
+                "parameters": 0
+            },
+            {
+                "name": "flatten",
+                "type": "Flatten",
+                "outputShape": [
+                    800
+                ],
+                "parameters": 0
+            },
+            {
+                "name": "dense",
+                "type": "Dense",
+                "units": 64,
+                "activation": "relu",
+                "outputShape": [
+                    64
+                ],
+                "parameters": 51264
+            },
+            {
+                "name": "dense_1",
+                "type": "Dense",
+                "units": 10,
+                "activation": "softmax",
+                "outputShape": [
+                    10
+                ],
+                "parameters": 650
+            }
+        ],
+        "totalParameters": 56714,
+        "trainableParameters": 56714
+    },
+    "training": {
+        "dataset": "MNIST",
+        "totalSamples": 60000,
+        "validationSamples": 10000,
+        "totalEpochs": 45,
+        "batchSize": 32,
+        "optimizer": "adam",
+        "lossFunction": "sparse_categorical_crossentropy",
+        "trainingMethod": "Knowledge Distillation",
+        "teacherModels": 15
+    },
+    "epochs": [
+        {
+            "epoch": 0,
+            "label": "Initialization",
+            "description": "Untrained model with random weights",
+            "testAccuracy": null,
+            "testLoss": null,
+            "trainingLoss": null
+        }
+    ],
+    "visualization": {
+        "featureMaps": {
+            "layers": [
+                "conv2d",
+                "max_pooling2d",
+                "conv2d_1",
+                "max_pooling2d_1"
+            ],
+            "colormap": "viridis",
+            "normalization": "minmax"
+        },
+        "timeline": {
+            "totalEpochs": 45,
+            "framesPerSecond": 30,
+            "supportedPlayback": [
+                "forward",
+                "backward",
+                "step"
+            ]
+        }
+    },
+    "modelPath": "/models",
+    "modelFormat": "tfjs",
+    "modelSize": {
+        "metadataBytes": 2048,
+        "weightsPerEpochBytes": 8388608,
+        "totalBytes": 377487360,
+        "estimatedMB": 360
+    }
+}
