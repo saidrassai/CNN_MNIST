@@ -1,7 +1,0 @@
-.tmp_playwright/
-releases/
-data/MNIST/
-.venv
-tools/mnist_assets/__pycache__/
-.DS_Store
-training/__pycache__/
